@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: Korea Market Summary API
+  version: 1.0.0
+servers:
+  - url: https://YOUR-DOMAIN.com
+paths:
+  /:
+    get:
+      operationId: getRoot
+      summary: Health check endpoint
+      responses:
+        '200':
+          description: Successful response
+  /market-summary:
+    get:
+      operationId: getMarketSummary
+      summary: Get today's Korean stock market summary
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date:
+                    type: string
+                  indices:
+                    type: object
+                  sectors:
+                    type: array
+                    items:
+                      type: object
+                  themes:
+                    type: array
+                    items:
+                      type: object
+                  top_gainers:
+                    type: array
+                    items:
+                      type: object
+                  top_turnover:
+                    type: array
+                    items:
+                      type: object
+                  note:
+                    type: string
